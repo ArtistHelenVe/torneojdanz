@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscripción · Torneo JDVE en Anicom</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mag:#e040fb;--azul:#3d5afe;--cian:#00e5ff;--nar:#ff8a3d;--tinta:#2a1060;--blanco:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Fredoka,system-ui,sans-serif;color:var(--blanco);overflow-x:hidden;
+background:radial-gradient(circle at 15% 10%,var(--nar) 0,transparent 35%),radial-gradient(circle at 85% 15%,var(--cian) 0,transparent 40%),radial-gradient(circle at 80% 85%,var(--nar) 0,transparent 35%),radial-gradient(circle at 10% 80%,var(--mag) 0,transparent 45%),linear-gradient(135deg,#7b2ff7,var(--azul) 50%,#00b8d4);background-attachment:fixed}
+#lluvia{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#lluvia img{position:absolute;top:-80px;width:56px;animation:caer linear forwards;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+@keyframes caer{to{transform:translateY(calc(100vh + 160px)) rotate(var(--giro))}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:32px 20px 60px}
+.logos{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:12px}
+.logos img{filter:drop-shadow(0 4px 12px rgba(40,0,90,.45))}
+.jdve{width:110px}.jd{width:150px;transform:rotate(-4deg)}
+.anicom{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 6px}
+.anicom span{font-size:.95rem;opacity:.9}
+.anicom img{width:150px;filter:drop-shadow(0 4px 10px rgba(40,0,90,.5));transform:rotate(-2deg)}
+h1{font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;text-align:center;margin:8px 0 20px;text-shadow:0 4px 0 var(--tinta)}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.dato{background:rgba(60,20,140,.55);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.5);border-radius:18px;padding:10px 14px}
+.dato small{display:block;opacity:.85;font-size:.85rem}.dato b{font-size:1.15rem}
+.precio{grid-column:1/-1;text-align:center;background:var(--blanco);color:var(--tinta);border:none}
+.precio b{font-size:2rem;color:var(--mag)}
+form{background:var(--blanco);color:var(--tinta);border-radius:28px;padding:24px;box-shadow:0 10px 0 var(--tinta)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;font:inherit;padding:12px 14px;border:2px solid #d6c8ff;border-radius:14px;background:#f8f5ff;color:var(--tinta)}
+input:focus,select:focus{outline:3px solid var(--cian);border-color:var(--azul)}
+.pago{background:#f3ecff;border-radius:16px;padding:12px 14px;margin-top:18px;font-size:.95rem}
+button{width:100%;margin-top:22px;padding:16px;font:700 1.25rem Fredoka,sans-serif;color:#fff;border:none;border-radius:999px;cursor:pointer;background:linear-gradient(90deg,var(--mag),var(--azul));box-shadow:0 5px 0 var(--tinta)}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--tinta)}
+button:disabled{opacity:.6}
+.evento{text-align:center;font-size:1.2rem;margin:-10px 0 20px}
+#msg{text-align:center;font-weight:600;margin-top:14px;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){#lluvia{display:none}}
+</style>
+</head>
+<body>
+<div id="lluvia" aria-hidden="true"></div>
+<main>
+  <div class="logos">
+    <img class="jdve" src="assets/jdve.png" alt="JDVE Ext Anzoátegui">
+    <img class="jd" src="assets/justdance.png" alt="Just Dance">
+  </div>
+  <div class="anicom"><span>Evento en</span><img src="assets/anicom.png" alt="Anicom Puerto La Cruz"></div>
+  <h1>¡Inscríbete en el torneo!</h1>
+  <p class="evento">Torneo Just Dance</p>
+  <div class="datos">
+    <div class="dato"><small>Fecha</small><b>Sábado 12 de diciembre</b></div>
+    <div class="dato"><small>Hora</small><b>11 am – 5 pm</b></div>
+    <div class="dato" style="grid-column:1/-1"><small>Lugar</small><b id="lugar">Edificio El Tiempo, Puerto La Cruz</b></div>
+    <div class="dato precio"><small>Inscripción</small><b>$3</b></div>
+  </div>
+
+  <form id="form">
+    <input type="hidden" name="_subject" value="Nueva inscripción · Torneo JDVE en Anicom">
+    <label for="nombre">Nombre y apellido</label>
+    <input id="nombre" name="nombre" required autocomplete="name">
+    <label for="cedula">Cédula</label>
+    <input id="cedula" name="cedula" inputmode="numeric" required>
+    <label for="telefono">Teléfono (WhatsApp)</label>
+    <input id="telefono" name="telefono" type="tel" required placeholder="0414-0000000">
+    <label for="email">Correo electrónico</label>
+    <input id="email" name="email" type="email" required autocomplete="email" placeholder="tucorreo@gmail.com">
+    <label for="instagram">Instagram (opcional)</label>
+    <input id="instagram" name="instagram" placeholder="@usuario">
+    <label for="categoria">Categoría</label>
+    <select id="categoria" name="categoria" required>
+      <option value="">Elige una</option>
+      <option>Puntaje</option><option>Performance</option><option>Amateur</option>
+    </select>
+    <div class="pago"><b>Pago móvil:</b> <span id="datosPago">Banco · Cédula · Teléfono (edítalo en el código)</span></div>
+    <label for="referencia">Referencia del pago móvil</label>
+    <input id="referencia" name="referencia" inputmode="numeric" required placeholder="Últimos 6 dígitos">
+    <button type="submit">Enviar inscripción</button>
+    <p id="msg" role="status"></p>
+  </form>
+</main>
+
+<script>
+// 👉 Pega aquí el ID de tu formulario de Formspree (lo que va después de /f/)
+const FORMSPREE_ID = "TU_ID_AQUI";
+const TOTAL_ICONOS = 83;
+
+const lluvia = document.getElementById("lluvia");
+// Orden aleatorio que recorre los 83 emotes antes de repetir, así salen todos
+let cola = [];
+function siguienteIcono(){
+  if (!cola.length) {
+    cola = [...Array(TOTAL_ICONOS).keys()];
+    for (let i = cola.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [cola[i], cola[j]] = [cola[j], cola[i]]; }
+  }
+  return cola.pop();
+}
+function soltarIcono(inicio){
+  const img = document.createElement("img");
+  img.src = `assets/iconos/i${siguienteIcono()}.png`;
+  img.alt = "";
+  const dur = 7 + Math.random()*6;
+  img.style.left = Math.random()*96 + "vw";
+  img.style.width = 34 + Math.random()*34 + "px";
+  img.style.animationDuration = dur + "s";
+  // Al cargar, algunos empiezan a mitad de camino para que la lluvia se vea llena desde el principio
+  if (inicio) img.style.animationDelay = -(Math.random()*dur) + "s";
+  img.style.setProperty("--giro", (Math.random()*360-180) + "deg");
+  img.style.opacity = .6 + Math.random()*.4;
+  lluvia.appendChild(img);
+  setTimeout(() => img.remove(), dur*1000);
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  for (let i = 0; i < 40; i++) soltarIcono(true);
+  setInterval(() => soltarIcono(false), 180);
+}
+
+const form = document.getElementById("form"), msg = document.getElementById("msg");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = form.querySelector("button");
+  btn.disabled = true; msg.textContent = "Enviando…";
+  try {
+    const r = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    if (!r.ok) throw new Error();
+    msg.textContent = "¡Listo! Tu inscripción quedó registrada. Nos vemos en la pista 💃";
+    form.reset();
+  } catch {
+    msg.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.";
+  }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
